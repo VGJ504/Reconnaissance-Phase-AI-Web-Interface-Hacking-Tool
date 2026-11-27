@@ -1,0 +1,6 @@
+APP_HOST=127.0.0.1
+APP_PORT=8000
+DEBUG=false
+ALLOWED_TARGETS=allowed_targets.txt
+USER_AGENT=reconnaissance-education-tool/1.0
+REQUEST_TIMEOUT=10

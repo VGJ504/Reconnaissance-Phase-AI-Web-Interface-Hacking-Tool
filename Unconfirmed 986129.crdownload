@@ -1,0 +1,41 @@
+from flask import Flask, render_template, request
+import ipaddress
+import socket
+from urllib.parse import urlparse
+
+
+app = Flask(__name__)
+
+
+def validated_hostname(value: str) -> str:
+    hostname = value.strip()
+    parsed = urlparse(hostname if "://" in hostname else f"//{hostname}")
+
+    if not parsed.hostname:
+        raise ValueError("Enter a valid hostname.")
+
+    try:
+        ipaddress.ip_address(parsed.hostname)
+    except ValueError:
+        hostname = parsed.hostname
+        socket.getaddrinfo(hostname, None)
+
+    return hostname.lower()
+
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    result = None
+    error = None
+
+    if request.method == "POST":
+        try:
+            result = validated_hostname(request.form["target"])
+        except (KeyError, ValueError, socket.gaierror) as exc:
+            error = str(exc)
+
+    return render_template("index.html", result=result, error=error)
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=8000)

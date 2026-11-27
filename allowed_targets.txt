@@ -1,0 +1,4 @@
+# Add only systems you own or are authorized to test.
+# One root domain or IP range per line.
+example.com
+192.0.2.0/24

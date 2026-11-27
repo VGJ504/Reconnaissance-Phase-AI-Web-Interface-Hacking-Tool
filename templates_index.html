@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reconnaissance Tool</title>
+</head>
+<body>
+    <main>
+        <h1>Reconnaissance Tool</h1>
+        <p>Use only with explicit authorization.</p>
+
+        <form method="post">
+            <label for="target">Authorized target</label>
+            <input id="target" name="target" required>
+            <button type="submit">Validate</button>
+        </form>
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+            <p>Validated target: <strong>{{ result }}</strong></p>
+        {% endif %}
+    </main>
+</body>
+</html>

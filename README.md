@@ -1,2 +1,15 @@
-# Reconnaissance-Phase-AI-Web-Interface-Hacking-Tool
-AI-powered reconnaissance tool that automates the information-gathering phase of ethical hacking. Features include subdomain discovery, DNS and WHOIS lookups, web technology fingerprinting, and security intelligence collection through an intuitive web interface for cybersecurity education and research.
+# Reconnaissance Phase AI Web Interface Hacking Tool
+
+An AI-assisted reconnaissance platform for authorized cybersecurity education and research.
+
+## Features
+
+- Subdomain discovery
+- DNS and WHOIS lookups
+- Web technology fingerprinting
+- Security intelligence collection
+- Intuitive web interface
+
+## Safety
+
+Only scan targets you own or have explicit written permission to test. This project must not be used for unauthorized surveillance or intrusion.
